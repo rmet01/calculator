@@ -50,10 +50,15 @@ const digitbuttons = document.querySelectorAll(`.digit`)
 const operatorbuttons = document.querySelectorAll(`.operator`)
 const display = document.querySelector(`#displayText`)
 
+/*
+The variable a is only given a value via button press when it's the first digit choice
+or the calculator has been cleared or the = button has been pressed. After the first go, 
+a is kept as a running value and the button presses only change the value of b.
+*/
 
 digitbuttons.forEach(digit =>{
     digit.addEventListener("click", (e) =>{
-        if (operator === ""){
+        if (operator === ""){ 
             numID = e.target.id;
             a = String(a) + digits[numID];
             display.textContent = a
@@ -72,7 +77,7 @@ operatorbuttons.forEach(oper =>{
         if (a != "" && b != "" && operator != "") {
             a = operate(a, b, operator)
             display.textContent = a
-            b = ""
+            b = "" 
         }
         if (a != "")
             operator = e.target.id
