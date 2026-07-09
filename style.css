@@ -1,0 +1,50 @@
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#calculatorContainer{
+    display:flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    width:150px;    
+    border: solid 2px black;
+    gap: 10px;
+    padding:20px 10px;
+    border-radius: 8px;
+}
+
+#display{
+    display: flex;
+    justify-content: center;
+    width: 120px;
+    height: 27px;
+    border: solid 1px black;
+    margin-bottom: 7px;
+}
+
+#clear{
+    width: 120px
+}
+
+#buttonContainer{
+    display:flex;
+    width: 120px;
+    gap:5px;
+    justify-content: space-between;
+}
+
+#digitContainer{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+#operatorContainer{
+    display:flex;
+    flex-direction: column;
+    gap:5px
+}
