@@ -90,3 +90,6 @@ function operate(a, b, op){
     return result
 }
 
+
+
+// add equals function and clear function, equals should display the result, while clear should reset everything 
