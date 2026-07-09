@@ -18,6 +18,9 @@ function divide(a, b){
     return a / b
 };
 
+
+
+
 const operations = {
     "add": add,
     "subtract": subtract,
@@ -25,13 +28,60 @@ const operations = {
     "divide": divide,
 }
 
-
-let dispNumber1 = 0;
-let dispNumber2 = 0;
-let dispOperator = "";
-
-function operate(a, b, operator){
-    return operations[operator](a, b)
+const digits = {
+    num1:"1",
+    num2:"2",
+    num3:"3",
+    num4:"4",
+    num5:"5",
+    num6:"6",
+    num7:"7",
+    num8:"8",
+    num9:"9",
+    num0:"0",
 }
 
-operate(2, 5, "add")
+let a = "";
+let b = "";
+let operator = "";
+let numID = "";
+
+const digitbuttons = document.querySelectorAll(`.digit`)
+const operatorbuttons = document.querySelectorAll(`.operator`)
+const display = document.querySelector(`#displayText`)
+
+
+digitbuttons.forEach(digit =>{
+    digit.addEventListener("click", (e) =>{
+        if (operator === ""){
+            numID = e.target.id;
+            a = String(a) + digits[numID];
+            display.textContent = a
+        } 
+        else if (operator != ""){
+            numID = e.target.id;
+            b = String(b) + digits[numID]
+            display.textContent = b
+        }
+    })
+})
+
+
+operatorbuttons.forEach(oper =>{
+    oper.addEventListener("click", (e) => {
+        if (a != "" && b != "" && operator != "") {
+            a = operate(a, b, operator)
+            display.textContent = a
+            b = ""
+        }
+        if (a != "")
+            operator = e.target.id
+        
+        })
+})
+
+function operate(a, b, op){
+    let result = operations[op](Number(a), Number(b));
+    return result
+}
+

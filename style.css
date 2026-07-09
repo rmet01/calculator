@@ -19,11 +19,23 @@ body{
 
 #display{
     display: flex;
-    justify-content: center;
+    justify-content: end;
     width: 120px;
     height: 27px;
     border: solid 1px black;
     margin-bottom: 7px;
+}
+
+#displayText{
+    display: flex 1;
+    align-items: center;
+    text-align: right;
+    padding: 4px;
+    width: 130px;
+    padding-right: 6px;
+    overflow: hidden;
+    white-space:nowrap;
+    text-overflow: ellipsis;
 }
 
 #clear{
