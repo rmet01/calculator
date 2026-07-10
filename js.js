@@ -52,6 +52,7 @@ const display = document.querySelector(`#displayText`)
 const equals = document.querySelector(`#equals`)
 const clear = document.querySelector(`#clear`)
 const dot = document.querySelector(`#dot`)
+const del = document.querySelector(`#del`)
 
 /*
 The variable a is only given a value via button press when it's the first digit choice
@@ -99,6 +100,17 @@ dot.addEventListener("click", () => {
     if (operator != "" && b.includes(".") === false){
         b = String(b) + ".";
         display.textContent = b;
+    }
+})
+
+del.addEventListener("click", () => {
+    if (operator === ""){
+        a = a.slice(0, (a.length-1));
+        display.textContent = a
+    }
+    else if (operator != "" && b != ""){
+        b = b.slice(0, (b.length-1));
+        display.textContent = b
     }
 })
 
