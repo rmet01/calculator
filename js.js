@@ -89,9 +89,16 @@ operatorbuttons.forEach(oper =>{
 
 
 
-// equals.addEventListener("click", () => {
-//     display.textContent = a
-// })
+equals.addEventListener("click", () => {
+    if (a != "" && b != "" && operator != "") {
+            a = operate(a, b, operator)
+            display.textContent = a
+            b = "" 
+    }
+    else if (b === ""){
+        display.textContent = a;
+    }
+})
 
 clear.addEventListener("click", () => {
     a = "";
@@ -106,7 +113,3 @@ function operate(a, b, op){
     let result = operations[op](Number(a), Number(b));
     return result
 }
-
-
-
-// add equals function and clear function, equals should display the result, while clear should reset everything 
