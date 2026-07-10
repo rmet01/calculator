@@ -76,9 +76,12 @@ digitbuttons.forEach(digit =>{
 
 operatorbuttons.forEach(oper =>{
     oper.addEventListener("click", (e) => {
-        if (a != "" && b != "" && operator != "") {
+        if (b === "0" && operator === "divide"){
+            display.textContent = "whoops"
+        }
+        else if (a != "" && b != "" && operator != "") {
             a = operate(a, b, operator)
-            display.textContent = a
+            display.textContent = Math.round(a * 100) / 100
             b = "" 
         }
         if (a != "")
@@ -90,13 +93,16 @@ operatorbuttons.forEach(oper =>{
 
 
 equals.addEventListener("click", () => {
-    if (a != "" && b != "" && operator != "") {
+    if (b === "0" && operator === "divide"){
+        display.textContent = "oh no"
+    }    
+    else if (a != "" && b != "" && operator != "") {
             a = operate(a, b, operator)
-            display.textContent = a
+            display.textContent = Math.round(a * 100) / 100
             b = "" 
     }
     else if (b === ""){
-        display.textContent = a;
+        display.textContent = Math.round(a * 100) / 100;
     }
 })
 
