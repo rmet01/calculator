@@ -51,6 +51,7 @@ const operatorbuttons = document.querySelectorAll(`.operator`)
 const display = document.querySelector(`#displayText`)
 const equals = document.querySelector(`#equals`)
 const clear = document.querySelector(`#clear`)
+const dot = document.querySelector(`#dot`)
 
 /*
 The variable a is only given a value via button press when it's the first digit choice
@@ -90,7 +91,16 @@ operatorbuttons.forEach(oper =>{
         })
 })
 
-
+dot.addEventListener("click", () => {
+    if (operator === "" && a.includes(".") === false){
+        a = String(a) + ".";
+        display.textContent = a;
+    }
+    if (operator != "" && b.includes(".") === false){
+        b = String(b) + ".";
+        display.textContent = b;
+    }
+})
 
 equals.addEventListener("click", () => {
     if (b === "0" && operator === "divide"){
