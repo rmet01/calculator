@@ -49,6 +49,8 @@ let numID = "";
 const digitbuttons = document.querySelectorAll(`.digit`)
 const operatorbuttons = document.querySelectorAll(`.operator`)
 const display = document.querySelector(`#displayText`)
+const equals = document.querySelector(`#equals`)
+const clear = document.querySelector(`#clear`)
 
 /*
 The variable a is only given a value via button press when it's the first digit choice
@@ -83,6 +85,21 @@ operatorbuttons.forEach(oper =>{
             operator = e.target.id
         
         })
+})
+
+
+
+// equals.addEventListener("click", () => {
+//     display.textContent = a
+// })
+
+clear.addEventListener("click", () => {
+    a = "";
+    b = "";
+    operator = "";
+    numID = "";
+    display.textContent = "";
+
 })
 
 function operate(a, b, op){
