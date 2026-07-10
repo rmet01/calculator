@@ -1,25 +1,18 @@
 function add(a, b){
-    console.log(a + b);
     return a + b
 };
 
 function subtract(a, b){
-    console.log(a - b);
     return a - b
 };
 
 function multiply(a, b){
-    console.log(a * b);
     return a * b
 };
 
 function divide(a, b){
-    console.log(a / b);
     return a / b
 };
-
-
-
 
 const operations = {
     "add": add,
@@ -135,6 +128,40 @@ clear.addEventListener("click", () => {
     numID = "";
     display.textContent = "";
 
+})
+
+/*
+To add keyboard support the .key's are mapped to the existing objects, 
+and then the existing buttons are clicked via .click() based on which key is returned from the keymap.
+*/
+
+document.addEventListener("keydown", (e) => {
+    const keyMap = {
+        "1": "num1", 
+        "2": "num2", 
+        "3": "num3", 
+        "4": "num4", 
+        "5": "num5",
+        "6": "num6", 
+        "7": "num7", 
+        "8": "num8", 
+        "9": "num9", 
+        "0": "num0",
+        "+": "add",
+        "-": "subtract",
+        "*": "multiply",
+        "/": "divide",
+        ".": "dot",
+        "Enter": "equals",
+        "=": "equals",
+        "Backspace": "del",
+        "Escape": "clear"
+    };
+    let buttonId = keyMap[e.key];
+    if (buttonId) {
+        let button = document.getElementById(buttonId);
+        button.click();
+    }
 })
 
 function operate(a, b, op){
